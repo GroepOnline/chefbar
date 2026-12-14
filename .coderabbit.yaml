@@ -17,6 +17,10 @@ reviews:
     enabled: true
     drafts: false
   path_instructions:
+    - path: "**/*"
+      instructions: >-
+        chefbar is the visual ChefApp, not Control-flow. Focus on correctness,
+        secrets, and UI contract. Never ask reviewers to run cargo locally.
     - path: "src/**"
       instructions: >-
         Native ChefApp. Flag unsafe, secret logging, and design-token drift
@@ -27,8 +31,7 @@ reviews:
         third-party action refs. Rust proof stays on chef-runner-01 / CI.
 
 tone_instructions: |
-  chefbar is the visual ChefApp, not Control-flow. Focus on correctness,
-  secrets, and UI contract. Never ask reviewers to run cargo locally.
+  Be direct and concise.
 
 chat:
   auto_reply: false
