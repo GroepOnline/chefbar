@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -18,6 +19,12 @@ class CiWorkflowTests(unittest.TestCase):
     def test_public_repo_uses_github_hosted_runners(self) -> None:
         self.assertEqual(self.text.count("runs-on: ubuntu-latest"), 2)
         self.assertNotIn("self-hosted", self.text)
+
+    def test_actions_are_full_length_sha_pins(self) -> None:
+        uses = re.findall(r"(?m)^\s+uses:\s+([^\s#]+)", self.text)
+        self.assertGreater(len(uses), 0)
+        for action in uses:
+            self.assertRegex(action, r"@[0-9a-f]{40}$", action)
 
     def test_artifact_retention_is_bounded(self) -> None:
         release = self.text.split("name: chefbar-release", 1)[1].split("name:", 1)[0]
